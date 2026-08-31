@@ -28,4 +28,18 @@ function bolFunction() {
 
 bolFunction();
 myTestFunction();
+
+worker.on('message', (messageFromWorker) => {
+	console.log('Main thread received:', messageFromWorker);
+
+	// Cleanly exit after receiving the response
+	worker.terminate();
+});
+
+// Listen for errors or worker exit
+worker.on('error', (err) => console.error('Worker error:', err));
+worker.on('exit', (code) => {
+	if (code !== 0) console.error(`Worker stopped with exit code ${code}`);
+});
+
 myTestFunction1();
